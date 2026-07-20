@@ -50,7 +50,6 @@ public class PanelJuego extends JPanel implements KeyListener {
         g.setColor(Color.WHITE);
         g.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 20));
         g.drawString("Puntaje: " + puntaje, 10, 25);
-        String poderActual = "Ninguno";
 
         if(velocidad == 2){
             poderActual = "VELOCIDAD";
@@ -140,6 +139,16 @@ public class PanelJuego extends JPanel implements KeyListener {
                     "¡GANASTE!",
                     getWidth() / 2 - 150,
                     getHeight() / 2
+            );
+        }
+
+        if (!gameOver) {
+            g.setColor(Color.YELLOW);
+            g.fillOval(
+                    jugador.getColumna() * tablero.getTamañoCelda() + 2,
+                    jugador.getFila() * tablero.getTamañoCelda() + 42,
+                    tablero.getTamañoCelda() - 4,
+                    tablero.getTamañoCelda() - 4
             );
         }
 
@@ -252,7 +261,7 @@ public class PanelJuego extends JPanel implements KeyListener {
         }
     }
 
-    private void revisarColision() {
+    public void revisarColision() {
 
         if (gameOver || ganador) {
             return;

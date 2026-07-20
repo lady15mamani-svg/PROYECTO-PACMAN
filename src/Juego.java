@@ -39,8 +39,10 @@ public class Juego {
         controlEnemigo.agregarEnemigo(
                 new EnemigoAleatorio(10,10)
         );
+
         timerEnemigos = new javax.swing.Timer(1000, e -> {
             controlEnemigo.moverEnemigos(tablero, jugador);
+            panelJuego.revisarColision();
             panelJuego.repaint();
         });
         timerEnemigos.start();

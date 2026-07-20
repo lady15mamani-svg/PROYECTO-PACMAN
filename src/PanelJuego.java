@@ -116,7 +116,7 @@ public class PanelJuego extends JPanel implements KeyListener {
             }
         }
 
-        if (gameOver && ganador) {
+        if (gameOver) {
             g.setColor(Color.RED);
             g.setFont(new java.awt.Font(
                     "Arial",
@@ -125,11 +125,11 @@ public class PanelJuego extends JPanel implements KeyListener {
             ));
             g.drawString(
                     "GAME OVER",
-                    300,
-                    350
+                    getWidth() / 2 - 170,
+                    getHeight() / 2
             );
         }
-        else {
+        else if (ganador) {
             g.setColor(Color.GREEN);
             g.setFont(new java.awt.Font(
                     "Arial",
@@ -137,12 +137,11 @@ public class PanelJuego extends JPanel implements KeyListener {
                     50
             ));
             g.drawString(
-                    "GANASTE",
-                    330,
-                    350
+                    "¡GANASTE!",
+                    getWidth() / 2 - 150,
+                    getHeight() / 2
             );
         }
-
 
         for (EnemigoFantasma enemigo : controlEnemigo.getEnemigos()) {
             dibujarFantasma(
@@ -254,28 +253,36 @@ public class PanelJuego extends JPanel implements KeyListener {
     }
 
     private void revisarColision() {
+
+        if (gameOver || ganador) {
+            return;
+        }
+
         for (EnemigoFantasma enemigo : controlEnemigo.getEnemigos()) {
+
             if (jugador.getFila() == enemigo.getFila()
                     && jugador.getColumna() == enemigo.getColumna()) {
+
                 if (!invencible) {
                     gameOver = true;
+                    return;
                 }
             }
         }
     }
 
     private void revisarVictoria() {
-        boolean quedanPuntos = false;
-        for(int i = 0; i < tablero.getFilas(); i++) {
-            for(int j = 0; j < tablero.getColumnas(); j++) {
-                if(tablero.getMapa()[i][j] == 2) {
-                    quedanPuntos = true;
+        if (gameOver || ganador) {
+            return;
+        }
+        for (int i = 0; i < tablero.getFilas(); i++) {
+            for (int j = 0; j < tablero.getColumnas(); j++) {
+                if (tablero.getMapa()[i][j] == 2) {
+                    return;
                 }
             }
         }
-        if(!quedanPuntos) {
-            ganador = true;
-        }
+        ganador = true;
     }
 
     @Override
